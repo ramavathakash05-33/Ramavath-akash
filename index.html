@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated CSS Website</title>
+  <style>
+    /* Import Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      color: #fff;
+      background: linear-gradient(270deg, #ff7eb3, #65d6ce, #6a5acd);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      position: relative;
+      font-weight: 300;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      animation: fadeSlide 2s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeInText 3s ease forwards;
+      animation-delay: 1s;
+    }
+
+    @keyframes fadeInText {
+      to { opacity: 1; }
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #fff;
+      color: #333;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: #ff7eb3;
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      animation: revealAnim 1.5s ease forwards;
+    }
+
+    @keyframes revealAnim {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .card {
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .card-front {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .card-back {
+      background: rgba(0,0,0,0.6);
+      transform: rotateY(180deg);
+    }
+
+    /* Service Details */
+    .service-detail {
+      display: none;
+      padding: 60px 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border-radius: 20px;
+      margin: 40px auto;
+      max-width: 700px;
+      animation: fadeIn 1s ease;
+    }
+
+    .service-detail:target {
+      display: block;
+    }
+
+    .service-detail h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #fff;
+      color: #333;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #ff7eb3;
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      nav {
+        padding: 15px 30px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Ramavath Akash</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Welcome to My Animated Website</h1>
+    <p>Pure HTML & CSS animations without JavaScript</p>
+    <button class="btn">Get Started</button>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="reveal">About Us</h2>
+    <p class="reveal">We create beautiful websites with advanced CSS animations 
+        I am Ramavath Akash, a motivated and detail-oriented individual with a strong interest in technology, programming, and problem-solving. I am currently focused on mastering Python programming, while also exploring concepts in stochastic processes, embedded systems, and automation.
+
+I enjoy working on challenges that require logical thinking and creativity, and I am preparing myself for opportunities in reputed companies like Amazon, Genpact, and Nakshatra IT Solutions..</p>
+  </section>
+
+  <!-- Services Section with Flip Cards -->
+  <section id="services">
+    <h2 class="reveal">Our Services</h2>
+    <div class="cards">
+      <div class="card">
+        <a href="#web-design">
+          <div class="card-inner">
+            <div class="card-front">Web Design</div>
+            <div class="card-back">Creative & Modern</div>
+          </div>
+        </a>
+      </div>
+      <div class="card">
+        <a href="#development">
+          <div class="card-inner">
+            <div class="card-front">Development</div>
+            <div class="card-back">Clean & Fast</div>
+          </div>
+        </a>
+      </div>
+      <div class="card">
+        <a href="#branding">
+          <div class="card-inner">
+            <div class="card-front">Branding</div>
+            <div class="card-back">Unique Identity</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Service Details -->
+  <section class="service-detail" id="web-design">
+    <h3>Web Design</h3>
+    <p>We create responsive, modern, and creative designs that look amazing on all devices.</p>
+    <a href="#services" class="close-btn">Back</a>
+  </section>
+
+  <section class="service-detail" id="development">
+    <h3>Development</h3>
+    <p>We build clean, fast, and optimized websites with the latest technologies.</p>
+    <a href="#services" class="close-btn">Back</a>
+  </section>
+
+  <section class="service-detail" id="branding">
+    <h3>Branding</h3>
+    <p>We help you create a unique identity that stands out in the market.</p>
+    <a href="#services" class="close-btn">Back</a>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="reveal">Contact Us</h2>
+    <p class="reveal">Email: ramavathakash05@email.com</p>
+  </section>
+
+</body>
+</html>
